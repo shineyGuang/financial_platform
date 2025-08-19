@@ -1,0 +1,267 @@
+/* 自定义样式 - 金融终端风格 */
+
+/* 全局动画 */
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(59, 130, 246, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.8);
+    }
+}
+
+@keyframes slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes number-change {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* 金融数据样式 */
+.financial-positive {
+    color: #10b981 !important;
+}
+
+.financial-negative {
+    color: #ef4444 !important;
+}
+
+.financial-neutral {
+    color: #6b7280 !important;
+}
+
+/* 卡片动画效果 */
+.card {
+    transition: all 0.3s ease;
+    animation: slide-up 0.5s ease-out;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* 统计数值动画 */
+.stat-value {
+    transition: all 0.3s ease;
+}
+
+.stat-value.updating {
+    animation: number-change 0.6s ease;
+}
+
+/* 进度条样式 */
+.progress {
+    animation: pulse-glow 2s infinite;
+}
+
+/* 标签页内容 */
+.tab-content {
+    animation: slide-up 0.3s ease-out;
+}
+
+/* 图表容器 */
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+/* 加载状态 */
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stat-value {
+        font-size: 1.5rem;
+    }
+}
+
+/* 深色主题优化 */
+/*
+[data-theme="dark"] .card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .stat {
+    background: rgba(255, 255, 255, 0.03);
+}
+*/
+
+/* 打印样式 */
+@media print {
+    .navbar,
+    .footer,
+    .btn {
+        display: none !important;
+    }
+    
+    .card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+    
+    body {
+        background: white !important;
+        color: black !important;
+    }
+}
+
+
+/* News ticker styles */
+.news-ticker-container {
+    overflow: hidden;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,1) 10%, rgba(255,255,255,1) 90%, rgba(255,255,255,0) 100%);
+    padding: 10px 0;
+    border-radius: 8px;
+}
+
+.news-ticker {
+    display: flex;
+    animation: scroll-left 60s linear infinite;
+    white-space: nowrap;
+}
+
+.news-item {
+    display: inline-block;
+    margin-right: 50px;
+    flex-shrink: 0;
+}
+
+.news-link {
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.news-link:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+.news-separator {
+    display: inline-block;
+    margin: 0 20px;
+    color: #6b7280;
+}
+
+@keyframes scroll-left {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+/* Pause animation on hover */
+.news-ticker-container:hover .news-ticker {
+    animation-play-state: paused;
+}
+
+
+/* 财务报表样式 */
+.financial-statement {
+    margin: 20px 0;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.financial-statement h4 {
+    margin: 0 0 15px 0;
+    color: #333;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 5px;
+}
+
+.financial-table-container {
+    overflow-x: auto;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.financial-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.financial-table th,
+.financial-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.financial-table th {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    position: sticky;
+    top: 0;
+}
+
+.financial-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.financial-table tr:hover {
+    background-color: #e8f4f8;
+}
+
+.data-info {
+    margin: 10px 0;
+    font-style: italic;
+    color: #666;
+}
+
+.error {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.no-data {
+    color: #6c757d;
+    font-style: italic;
+}
